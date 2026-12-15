@@ -119,7 +119,94 @@
 
       <section class="card">
         <div class="section-head">
-          <div>
+          <div><section class="card" id="liveJobsCard">
+  <div class="section-head">
+    <div>
+      <h2>4. Live Jobs From Public APIs</h2>
+      <p>
+        Search real jobs from Remotive, Greenhouse, and Lever. Open the job page
+        and apply manually on the original site.
+      </p>
+    </div>
+  </div>
+
+  <div class="live-toolbar">
+    <div class="field">
+      <label>Search keyword</label>
+      <input id="liveQuery" placeholder="Example: Java Developer" />
+    </div>
+
+    <div class="field">
+      <label>Location</label>
+      <input id="liveLocation" placeholder="Example: Remote / Hyderabad" />
+    </div>
+
+    <div class="field">
+      <label>Maximum results</label>
+      <select id="liveMax">
+        <option value="10">10 jobs</option>
+        <option value="20" selected>20 jobs</option>
+        <option value="30">30 jobs</option>
+        <option value="50">50 jobs</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="source-checks">
+    <label class="check-pill">
+      <input id="liveSourceRemotive" type="checkbox" checked />
+      Remotive
+    </label>
+
+    <label class="check-pill">
+      <input id="liveSourceGreenhouse" type="checkbox" checked />
+      Greenhouse
+    </label>
+
+    <label class="check-pill">
+      <input id="liveSourceLever" type="checkbox" checked />
+      Lever
+    </label>
+  </div>
+
+  <details class="source-settings">
+    <summary>Company board settings</summary>
+
+    <div class="source-settings-grid">
+      <div class="field">
+        <label>Greenhouse company boards</label>
+        <input
+          id="greenhouseTokens"
+          value="stripe,datadog,notion,airtable,cloudflare"
+        />
+      </div>
+
+      <div class="field">
+        <label>Lever company boards</label>
+        <input
+          id="leverTokens"
+          value="leverdemo,discord,duolingo,postman"
+        />
+      </div>
+    </div>
+
+    <p class="hint">
+      Use comma-separated company board names. Invalid boards are ignored automatically.
+      Greenhouse and Lever are company career pages, not LinkedIn or Naukri.
+    </p>
+  </details>
+
+  <div class="action-row">
+    <button class="btn soft" id="useProfileBtn" type="button">Use My Profile</button>
+    <button class="btn" id="liveSearchBtn" type="button">Search Live Jobs</button>
+  </div>
+
+  <p class="live-summary" id="liveSummary">
+    Ready. Click Search Live Jobs.
+  </p>
+
+  <div class="live-jobs-list" id="liveJobsList"></div>
+</section>
             <h2>4. Add Job Manually</h2>
             <p>When you find a job, save it here and track the status.</p>
           </div>
