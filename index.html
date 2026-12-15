@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Apply Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">🚀</div>
+        <div>
+          <h1>Job Apply Hub</h1>
+          <p>Resume-powered job search + application tracker</p>
+        </div>
+      </div>
+      <span class="pill">Phase 1</span>
+    </header>
+
+    <main>
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2>1. Upload Resume</h2>
+            <p>Upload a file or paste your resume text. Your data stays in this browser.</p>
+          </div>
+        </div>
+
+        <div class="upload-grid">
+          <div class="field">
+            <label>Resume file</label>
+            <input id="resumeFile" type="file" accept=".txt,.pdf,.docx" />
+            <p class="hint" id="extractStatus">TXT, PDF, or DOCX supported.</p>
+          </div>
+
+          <div class="field">
+            <label>Or paste resume text</label>
+            <textarea
+              id="resumeText"
+              rows="5"
+              placeholder="Paste your resume text here..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn" id="analyzeResumeBtn">Analyze Resume</button>
+          <button class="btn soft" id="clearResumeBtn">Clear Text</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2>2. Edit Your Profile</h2>
+            <p>Check the detected details and edit them before generating search links.</p>
+          </div>
+        </div>
+
+        <div class="grid-two">
+          <div class="field">
+            <label>Preferred role</label>
+            <input id="profileRole" placeholder="Example: Java Developer" />
+          </div>
+
+          <div class="field">
+            <label>Preferred location</label>
+            <input id="profileLocation" placeholder="Example: Hyderabad / Remote" />
+          </div>
+
+          <div class="field">
+            <label>Skills</label>
+            <input id="profileSkills" placeholder="Java, Spring Boot, SQL, React..." />
+          </div>
+
+          <div class="field">
+            <label>Experience</label>
+            <input id="profileExperience" placeholder="Example: 2 years" />
+          </div>
+
+          <div class="field">
+            <label>Work mode</label>
+            <select id="profileWorkMode">
+              <option value="Any">Any</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="Onsite">Onsite</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Extra search keywords</label>
+            <input id="profileKeywords" placeholder="Example: fresher, product company, API" />
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn" id="saveProfileBtn">Save Profile</button>
+          <button class="btn soft" id="resetProfileBtn">Reset Profile</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2>3. Smart Job Search Links</h2>
+            <p id="searchSummary">
+              These buttons open official job searches. Apply manually on the job site.
+            </p>
+          </div>
+          <button class="btn soft small" id="generateLinksBtn">Refresh Links</button>
+        </div>
+
+        <div class="search-grid" id="searchLinks"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2>4. Add Job Manually</h2>
+            <p>When you find a job, save it here and track the status.</p>
+          </div>
+        </div>
+
+        <form id="addJobForm" class="job-form">
+          <div class="grid-two">
+            <div class="field">
+              <label>Job title</label>
+              <input id="jobTitle" required placeholder="Example: Java Developer" />
+            </div>
+
+            <div class="field">
+              <label>Company</label>
+              <input id="jobCompany" required placeholder="Example: Infosys" />
+            </div>
+
+            <div class="field">
+              <label>Platform</label>
+              <select id="jobPlatform">
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Naukri">Naukri</option>
+                <option value="Indeed">Indeed</option>
+                <option value="Glassdoor">Glassdoor</option>
+                <option value="Google Jobs">Google Jobs</option>
+                <option value="Company Website">Company Website</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Status</label>
+              <select id="jobStatus">
+                <option value="Saved">Saved</option>
+                <option value="Applied">Applied</option>
+                <option value="Interview">Interview</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+
+            <div class="field wide-field">
+              <label>Job link</label>
+              <input id="jobUrl" placeholder="https://..." />
+            </div>
+
+            <div class="field wide-field">
+              <label>Notes</label>
+              <textarea id="jobNotes" rows="3" placeholder="Reminders, recruiter name, salary, resume version..."></textarea>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn" type="submit">Add Job</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2>5. Application Tracker</h2>
+            <p>Your saved jobs are stored only in this browser.</p>
+          </div>
+        </div>
+
+        <div class="job-toolbar">
+          <input id="jobSearch" placeholder="Search jobs..." />
+          <select id="jobStatusFilter">
+            <option value="All">All statuses</option>
+            <option value="Saved">Saved</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+
+        <div class="jobs-list" id="jobsList"></div>
+
+        <div class="action-row">
+          <button class="btn soft small" id="exportBtn">Export Data</button>
+          <button class="btn soft small" id="importBtn">Import Data</button>
+          <button class="btn danger small" id="clearJobsBtn">Clear Jobs</button>
+          <input id="importFile" type="file" accept="application/json,.json" hidden />
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Built with GitHub + Vercel. Phase 2 can add public job APIs and AI-assisted resume matching.
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- PDF/DOCX readers from CDN. No installation needed. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
